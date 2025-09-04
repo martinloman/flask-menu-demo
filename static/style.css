@@ -1,0 +1,70 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+  
+}
+nav {
+    border-bottom: 1px solid #ccc;
+}
+
+/* Gör så att ul:en i navigationen visas som en flexbox för att länkarna ska ligga på rad */
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    display: flex;
+    column-gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* alla li i navigationen får en transparent border nedtill för att det inte ska "hoppa till" 
+när den aktiva länken markeras eller användaren hovrar över länken */
+nav ul li {
+    padding: 20px 0;
+    border-bottom: 3px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+nav ul li:hover {
+    border-bottom: 3px solid lightgray;
+}
+
+/* Den här selektorn sätter en border nedtill på den li som har en aktiv länk i sig. */
+nav ul li:has(a.active) {
+    border-bottom: 3px solid rgb(4, 80, 16);
+}
+
+a {
+    text-decoration: none; 
+    padding: 0 20px;
+}
+
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+code {
+    font-family: monospace;
+    background-color: #ddd;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+figure {
+    background-color: #eee;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+figure img {
+    max-width: 100%;
+}
+
+figcaption {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 6px;
+}

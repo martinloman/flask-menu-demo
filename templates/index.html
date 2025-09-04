@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/" class="{{'active' if request.path == url_for('home') else ''}}">Start</a></li>
+            <li><a href="/about" class="{{'active' if request.path == '/about' else ''}}">About</a></li>
+            <li><a href="{{url_for('contact')}}" class="{{'active' if request.path == url_for('contact') else ''}}">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <p>
+            I navigationen ovan är den aktiva sidan markerad genom att den länken har CSS-klassen "active".
+            Det gröna strecket under länken (som markerar att den är aktiv) är definierat i <code>style.css</code>.<br>
+
+            <figure>
+                <img src="{{url_for('static', filename='kod.png')}}" alt="Bild på HTML-koden">
+                <figcaption>HTML-koden som skapar navigationen ovan. Så som svaret ser ut från servern på routen <code>/contact</code>. Då har den länken klassen "active".</figcaption>
+            </figure>
+        
+        </p>
+        <p>
+            Se koden i <code>app.py</code><br>
+            Det är alltså samma template som används för flera routes men vilken som är markerad som aktiv
+            beror på vilken route som är aktiv (adressen i adressfältet).
+        </p>
+        <p>
+            Notera att koden i <code>index.html</code> för att markera den aktiva länken ser lite olika ut för de tre länkarna.
+            Man kan använda <code>url_for()</code> om man vill.
+            Det sista alternativet är bäst.
+        </p>
+    </main>
+    
+</body>
+</html>
